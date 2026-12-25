@@ -1,45 +1,110 @@
-# Mariam Firdous's portfolio
+# Mariam Builds — Personal Portfolio
 
-A responsive personal portfolio built with HTML, CSS and vanilla JavaScript.
+A responsive personal portfolio for Mariam Firdous, a Computer Science and Engineering student focused on full-stack web development, Flutter applications, and software that makes health information easier to understand.
 
-## Structure
-- `index.html` – page layout and sections
-- `css/style.css` – design, colours, mobile layout
-- `js/content.js` – all text and links (edit this)
-- `js/app.js` – switches pages, builds them, bubbles, image tilt, form validation and sending
-- `assets/` – photo, resume, screenshots
+The site presents my background, skills, experience, projects, resume, social links, and a validated contact form in a single-page, hash-routed interface.
 
-## Run locally
-Open `index.html` in a browser, or use the VS Code "Live Server" extension.
+## Live sections
 
-## Fill in before deploying
-1. Get an access key at https://web3forms.com using the inbox you want messages in. Paste it in `js/content.js`.
-2. Check the text in `js/content.js`.
-3. Add any other social links (empty ones are hidden).
-4. To add a photo, put it in `assets/` and set `photo` in `js/content.js`. The resume is `assets/resume.pdf`. File names are case-sensitive on Vercel.
+- **Home:** Introduction and resume link
+- **About:** Education, specialisation, interests, career goal, experience, and achievements
+- **Skills:** Languages, frameworks, and tools
+- **Projects:** Details and technology used for CuraNova and SwasthyaVaani
+- **Contact:** Validated contact form and social links
 
-## Deploy
-    git init
-    git add .
-    git commit -m "Portfolio website"
-    git branch -M main
-    git remote add origin https://github.com/YOUR_USERNAME/portfolio.git
-    git push -u origin main
+## Featured projects
 
-Then on https://vercel.com: Add New > Project > import the repository >
-Framework preset "Other" > Deploy. Every later `git push` redeploys automatically.
+### CuraNova
 
-## Test on the live site
-- [ ] Every page, button, GitHub link and social link opens the right page
-- [ ] The form rejects empty and invalid input
-- [ ] A real message arrives in your inbox (check spam too)
-- [ ] Looks right on a phone
+CuraNova is a web application that explains common medical report terms in plain language. It identifies recognised tests in pasted report text, provides descriptions, and compares readable values with limits to indicate whether they are above, below, borderline, or within range.
 
-## Submission notes
-- **Stack:** HTML5, CSS3 (Grid, custom properties), JavaScript, Web3Forms, Vercel
-- **Projects:** CuraNova (medical report simplifier), SwasthyaVaani (multilingual voice symptom intake)
-- **Unique features:** separate pages with their own colours, dark theme, animated bubbles and tilting images, content kept in one file
-- **Email integration:** Web3Forms. (Write "tested" only after a message reaches your inbox.)
-- **AI tools:** Claude, used to generate the starting code. Add what you changed and learned.
+- GitHub: https://github.com/MariamFirdous/CuraNova--BI
+- Technologies listed in the portfolio: HTML, CSS, JavaScript, Node.js, Express
 
-The Web3Forms access key is designed to be public. Never commit email passwords or private API keys.
+### SwasthyaVaani
+
+SwasthyaVaani is a voice-first symptom intake application for Telugu, Hindi, Tamil, Kannada, Marathi, and English. It collects patient details and symptoms, guides patients through adaptive follow-up questions, flags urgent warning words, and provides a dashboard view for health workers. It is not a diagnostic system.
+
+- GitHub: https://github.com/MariamFirdous/swasthyavaani
+- Technologies listed in the portfolio: Python, FastAPI, SQLite, JavaScript, Web Speech API, Docker
+
+## Technology used
+
+### Portfolio website
+
+- **HTML5:** Semantic page structure and accessible form markup
+- **CSS3:** Responsive layouts, custom properties, Grid, Flexbox, animations, and dark-theme styling
+- **JavaScript:** Application logic, dynamic content rendering, page routing, form validation, and browser interactions
+- **Canvas API:** Animated background bubbles
+- **Fontsource:** Bricolage Grotesque and DM Sans
+- **Font Awesome:** Icons
+- **Web3Forms:** Contact form submission
+
+### Skills represented in the portfolio
+
+- **Languages:** Java, Python, C, JavaScript, Dart, HTML, and CSS
+- **Frameworks:** Flutter and Node.js
+- **Tools:** Git, GitHub, and Jenkins
+
+No JavaScript framework or build tool is used for this portfolio. It runs directly in the browser.
+
+## Project structure
+
+```text
+portfolio/
+├── assets/
+├── css/
+│   └── style.css
+├── js/
+│   ├── app.js
+│   └── content.js
+├── index.html
+└── README.md
+```
+
+- `index.html` contains the page structure.
+- `css/style.css` contains the visual design and responsive styles.
+- `js/content.js` contains the editable portfolio content and project data.
+- `js/app.js` handles routing, rendering, validation, form submission, and animations.
+- `assets/` contains images and the resume.
+
+## Running locally
+
+Because this is a static, dependency-free website, you can open `index.html` directly in a browser. For a better local development experience, use VS Code's **Live Server** extension or run a simple local server.
+
+For example, if Python is installed:
+
+```powershell
+cd "C:\Users\Mariam Firdous\Downloads\portfolio_DEVXAI\portfolio"
+python -m http.server 8000
+```
+
+Then visit `http://localhost:8000`.
+
+## Configuration
+
+Portfolio text and project information are maintained in `js/content.js`.
+
+The contact form uses Web3Forms. The access key and portfolio content are configured in `js/content.js`. A Web3Forms access key is designed to be included in browser-side code; do not commit passwords or private API secrets. If a key is replaced or rotated, update `web3formsKey` in `js/content.js`.
+
+Before deploying, review:
+
+- Project and experience descriptions
+- Resume and image paths
+- GitHub and LinkedIn URLs
+- The contact form access key
+- Empty social links
+
+## Deployment
+
+### GitHub Pages
+
+1. Push the `portfolio` repository to GitHub.
+2. Open **Settings → Pages**.
+3. Under **Build and deployment**, select **Deploy from a branch**.
+4. Choose `main` and `/ (root)`.
+5. Save and wait for GitHub Pages to publish the site.
+
+### Other static hosting
+
+The project can also be deployed to any static host such as Vercel or Netlify. Select the portfolio directory as the project/root directory and use no framework preset or build command.
