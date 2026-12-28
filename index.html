@@ -3,19 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1120">
   <title>Mariam Builds | Mariam Firdous</title>
   <link rel="icon" href="assets/avatar.svg">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bricolage-grotesque@5/800.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5/500.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5/700.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <canvas id="bubbles" aria-hidden="true"></canvas>
   <header class="bar">
-    <a class="brand" href="#/home">Mariam Builds</a>
-    <nav aria-label="Pages">
+    <a class="brand" href="#/home"><span>Mariam</span> Builds</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <nav id="main-nav" aria-label="Pages">
       <a href="#/home">Home</a>
       <a href="#/about">About</a>
       <a href="#/skills">Skills</a>
@@ -27,40 +31,46 @@
   <main>
     <section class="page" data-page="home">
       <div class="hero">
-        <div>
-          <h1>Hi, I’m Mariam Firdous. I build things that work.</h1>
+        <div class="hero-copy">
+          <p class="eyebrow"><i class="fa-solid fa-code"></i> Computer Science & Engineering student</p>
+          <h1>Hi, I’m Mariam Firdous. <span>I build things that work.</span></h1>
           <p class="lead" id="intro"></p>
           <div class="actions">
-            <a class="btn solid" id="resume" target="_blank" rel="noopener" hidden>View resume</a>
+            <a class="btn solid" id="resume" target="_blank" rel="noopener" hidden><i class="fa-solid fa-file-arrow-down"></i> View resume</a>
+            <a class="btn" href="#/projects"><i class="fa-solid fa-grid-2"></i> Explore projects</a>
           </div>
         </div>
         <div class="art">
           <img id="portrait" src="assets/avatar.svg" alt="Mariam Firdous">
-          <span class="blob b1"><i class="fa-solid fa-code"></i></span>
-          <span class="blob b2"><i class="fa-solid fa-heart-pulse"></i></span>
-          <span class="blob b3"><i class="fa-solid fa-mobile-screen"></i></span>
+          <span class="blob b1" aria-label="Web development"><i class="fa-solid fa-code"></i></span>
+          <span class="blob b2" aria-label="Health technology"><i class="fa-solid fa-heart-pulse"></i></span>
+          <span class="blob b3" aria-label="Mobile applications"><i class="fa-solid fa-mobile-screen"></i></span>
         </div>
       </div>
     </section>
 
     <section class="page" data-page="about">
+      <p class="eyebrow"><i class="fa-solid fa-user"></i> About</p>
       <h1>About me</h1>
       <dl id="about-list" class="tiles"></dl>
       <h2 class="section-title">Experience and achievements</h2>
-      <dl id="experience-list" class="tiles"></dl>
+      <dl id="experience-list" class="experience-list"></dl>
     </section>
 
     <section class="page" data-page="skills">
+      <p class="eyebrow"><i class="fa-solid fa-screwdriver-wrench"></i> Toolkit</p>
       <h1>What I work with</h1>
-      <dl id="skill-list" class="tiles"></dl>
+      <dl id="skill-list" class="skills-list"></dl>
     </section>
 
     <section class="page" data-page="projects">
+      <p class="eyebrow"><i class="fa-solid fa-folder-open"></i> Selected work</p>
       <h1>Projects</h1>
       <div id="project-list" class="cards"></div>
     </section>
 
     <section class="page" data-page="contact">
+      <p class="eyebrow"><i class="fa-solid fa-envelope"></i> Contact</p>
       <h1>Let’s talk</h1>
       <div class="contact">
         <form id="form" novalidate>
@@ -69,10 +79,13 @@
           <label>Subject<input name="subject" maxlength="120"><small></small></label>
           <label>Message<textarea name="message" rows="5" maxlength="2000"></textarea><small></small></label>
           <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn solid" type="submit">Send message</button>
+          <button class="btn solid" type="submit"><i class="fa-solid fa-paper-plane"></i> Send message</button>
           <p id="status" role="status"></p>
         </form>
-        <ul id="socials" class="socials"></ul>
+        <aside>
+          <h2>Find me online</h2>
+          <ul id="socials" class="socials"></ul>
+        </aside>
       </div>
     </section>
   </main>

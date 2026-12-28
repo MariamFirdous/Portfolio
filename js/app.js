@@ -36,13 +36,17 @@ const githubLink = (p) => p.github
   : el("span", { className: "todo", textContent: "Add: GitHub link" });
 
 SITE.projects.forEach((p) => $("#project-list").append(
-  el("article", { className: "card" }, shot(p),
-    el("h2", { textContent: p.name }), el("p", { textContent: p.summary }),
-    el("h3", { textContent: "The problem" }), el("p", { textContent: p.problem }),
-    el("h3", { textContent: "The solution" }),
-    el("ul", { className: "points" }, ...p.solution.map((s) => el("li", { textContent: s }))),
-    tags(p.tech.map((t) => t.replace("TODO:", "Add:"))),
-    el("div", { className: "actions" }, githubLink(p)))
+  el("article", { className: "card" },
+    shot(p),
+    el("div", { className: "project-copy" },
+      el("h2", { textContent: p.name }),
+      el("p", { textContent: p.summary }),
+      el("h3", { textContent: "The problem" }),
+      el("p", { textContent: p.problem }),
+      el("h3", { textContent: "The solution" }),
+      el("ul", { className: "points" }, ...p.solution.map((s) => el("li", { textContent: s }))),
+      tags(p.tech.map((t) => t.replace("TODO:", "Add:"))),
+      el("div", { className: "actions" }, githubLink(p))))
 ));
 
 SITE.socials.filter((s) => s.url).forEach((s) => {
@@ -120,6 +124,18 @@ function route(path) {
 addEventListener("hashchange", () => route(location.hash));
 route(location.hash);
 
+const navToggle = $(".nav-toggle");
+const nav = $("#main-nav");
+navToggle.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  navToggle.setAttribute("aria-expanded", open);
+  navToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+});
+nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
+  nav.classList.remove("open");
+  navToggle.setAttribute("aria-expanded", "false");
+}));
+
 /* Motion is skipped for people who ask their device to reduce it */
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -134,47 +150,3 @@ document.querySelectorAll(".shot, .art img").forEach((img) => {
   });
   img.addEventListener("pointerleave", () => (img.style.transform = ""));
 });
-
-/* Bubbles rise in the background and move away from the pointer */
-const canvas = $("#bubbles");
-const ctx = canvas.getContext("2d");
-const mouse = { x: -999, y: -999 };
-let bubbles = [];
-const random = (min, max) => min + Math.random() * (max - min);
-
-function resize() {
-  canvas.width = innerWidth;
-  canvas.height = innerHeight;
-  bubbles = Array.from({ length: Math.min(45, Math.floor(innerWidth / 25)) }, () => ({
-    x: random(0, innerWidth), y: random(0, innerHeight), r: random(6, 34), speed: random(0.2, 0.8)
-  }));
-  draw();
-}
-function draw() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  bubbles.forEach((b) => {
-    const dx = b.x - mouse.x, dy = b.y - mouse.y, d = Math.hypot(dx, dy) || 1;
-    if (d < 120) { b.x += (dx / d) * 2.5; b.y += (dy / d) * 2.5; }
-    const glow = ctx.createRadialGradient(b.x - b.r / 3, b.y - b.r / 3, 1, b.x, b.y, b.r);
-    glow.addColorStop(0, "rgba(170, 225, 255, .35)");
-    glow.addColorStop(1, "rgba(80, 170, 220, .06)");
-    ctx.fillStyle = glow;
-    ctx.strokeStyle = "rgba(125, 200, 240, .3)";
-    ctx.beginPath();
-    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-  });
-}
-function animate() {
-  bubbles.forEach((b) => {
-    b.y -= b.speed;
-    if (b.y < -b.r) { b.y = canvas.height + b.r; b.x = random(0, canvas.width); }
-  });
-  draw();
-  requestAnimationFrame(animate);
-}
-addEventListener("resize", resize);
-addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
-resize();
-if (!calm) animate();
